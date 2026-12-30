@@ -19,4 +19,4 @@ COPY . /streamcloud
 
 RUN mkdir -p /var/log/supervisor
 
-CMD ["bash"]
+CMD ["bash", "-lc", "mkdir -p /root/.config/obs-studio/basic/scenes && cp /streamcloud/server/obs/untitled.json /root/.config/obs-studio/basic/scenes/untitled.json && Xvfb :99 -screen 0 1920x1080x24 & sleep 3 && obs --collection untitled --profile Untitled --disable-shutdown-check"]
